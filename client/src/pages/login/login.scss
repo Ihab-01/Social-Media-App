@@ -1,17 +1,25 @@
 .login {
-  height: 100vh;
+  min-height: 100vh;
   background-color: rgb(193, 190, 255);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
 
   .card {
-    width: 50%;
+    width: 100%;
+    max-width: 900px;
     display: flex;
     background-color: white;
     border-radius: 10px;
     min-height: 600px;
     overflow: hidden;
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+      min-height: auto;
+    }
 
     .left {
       flex: 1;
@@ -25,18 +33,29 @@
       gap: 30px;
       color: white;
 
+      @media (max-width: 480px) {
+        padding: 30px 20px;
+        gap: 20px;
+      }
+
       h1 {
         font-size: 100px;
         line-height: 100px;
-      }
-      
-      p {
+
+        @media (max-width: 900px) {
+          font-size: 56px;
+          line-height: 60px;
+        }
+        @media (max-width: 480px) {
+          font-size: 40px;
+          line-height: 44px;
+        }
       }
 
       span {
         font-size: 14px;
       }
-      
+
       button {
         width: 50%;
         padding: 10px;
@@ -45,6 +64,10 @@
         color: rebeccapurple;
         font-weight: bold;
         cursor: pointer;
+
+        @media (max-width: 480px) {
+          width: 100%;
+        }
       }
     }
 
@@ -56,21 +79,28 @@
       gap: 50px;
       justify-content: center;
 
-      h1 {
-      color: #555;
+      @media (max-width: 480px) {
+        padding: 30px 20px;
+        gap: 30px;
       }
-      
+
+      h1 {
+        color: #555;
+      }
+
       form {
         display: flex;
         flex-direction: column;
         gap: 30px;
-        
+
         input {
-        border: none;
-        border-bottom: 1px solid lightgray;
-        padding: 20px 10px;
+          border: none;
+          border-bottom: 1px solid lightgray;
+          padding: 20px 10px;
+          width: 100%;
+          box-sizing: border-box;
         }
-        
+
         button {
           width: 50%;
           padding: 10px;
@@ -79,6 +109,10 @@
           color: white;
           font-weight: bold;
           cursor: pointer;
+
+          @media (max-width: 480px) {
+            width: 100%;
+          }
         }
       }
     }
