@@ -6,6 +6,7 @@ import commentRoutes from './routes/comments.js'
 import likeRouts from './routes/likes.js'
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import "dotenv/config";
 
 const app = express()
 
@@ -13,11 +14,10 @@ app.use((req,res,next)=>{
     res.header('Access-Control-Allow-Credentials', true)
     next()
 })
-app.use(express.json())
-app.use(cors({
-    origin:'http://localhost:3000',
-}))
-app.use(cookieParser())
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:3000",
+    credentials: true }));
+app.use(express.json());
+app.use(cookieParser());
 
 app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
