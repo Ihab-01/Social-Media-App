@@ -3,11 +3,11 @@ import "./posts.scss";
 import { useQuery } from '@tanstack/react-query';
 import { makeRequest } from "../../axios.js";
 
-const Posts = () => {
+const Posts = ({ userId }) => {
 
   const { isPending, error, data } = useQuery({
     queryKey: ["posts"],
-    queryFn: () => makeRequest.get("/posts").then((res) => res.data),
+    queryFn: () => makeRequest.get("/posts?userId=" + userId).then((res) => res.data),
   });
 
   return (
